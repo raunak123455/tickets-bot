@@ -5,7 +5,7 @@ Thanks for your interest in contributing to **RCB Ticket Bot**!
 ## Development Setup
 
 ```bash
-git clone https://github.com/sathwikabramoni/rcb-ticket-bot.git
+git clone https://github.com/sathwikabramoni183/rcb-ticket-bot.git
 cd rcb-ticket-bot
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,selenium]"

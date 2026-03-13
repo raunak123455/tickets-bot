@@ -59,7 +59,7 @@ When tickets go live, the bot enters **bombardment mode** — every configured c
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/sathwikabramoni/rcb-ticket-bot.git
+git clone https://github.com/sathwikabramoni183/rcb-ticket-bot.git
 cd rcb-ticket-bot
 pip install -e .
 ```

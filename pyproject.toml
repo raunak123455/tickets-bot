@@ -50,9 +50,9 @@ dev = [
 rcb-ticket-bot = "rcb_ticket_bot.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/sathwikabramoni/rcb-ticket-bot"
-Repository = "https://github.com/sathwikabramoni/rcb-ticket-bot"
-Issues = "https://github.com/sathwikabramoni/rcb-ticket-bot/issues"
+Homepage = "https://github.com/sathwikabramoni183/rcb-ticket-bot"
+Repository = "https://github.com/sathwikabramoni183/rcb-ticket-bot"
+Issues = "https://github.com/sathwikabramoni183/rcb-ticket-bot/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
