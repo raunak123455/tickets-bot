@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rcb-ticket-bot"
+version = "1.0.0"
+description = "Real-time RCB IPL ticket monitor with multi-channel alerts"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Sathwik Abramoni"},
+]
+keywords = ["rcb", "ipl", "tickets", "monitor", "cricket", "alerts"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "python-dotenv>=1.0",
+    "certifi",
+]
+
+[project.optional-dependencies]
+selenium = [
+    "selenium>=4.15",
+    "webdriver-manager>=4.0",
+]
+dev = [
+    "ruff",
+    "mypy",
+    "pytest",
+    "pytest-cov",
+]
+
+[project.scripts]
+rcb-ticket-bot = "rcb_ticket_bot.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/sathwikabramoni/rcb-ticket-bot"
+Repository = "https://github.com/sathwikabramoni/rcb-ticket-bot"
+Issues = "https://github.com/sathwikabramoni/rcb-ticket-bot/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# -- Ruff (linter + formatter) ---------------------------------------------
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["rcb_ticket_bot"]
+
+# -- Mypy ------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+# -- Pytest ----------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
