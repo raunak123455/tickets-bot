@@ -80,8 +80,8 @@ class Config:
     ticket_urls: list[str] = field(default_factory=lambda: [
         u for u in [
             os.getenv("BOOKMYSHOW_URL", "https://in.bookmyshow.com/explore/ipl-rcb-tickets"),
-            os.getenv("RCB_OFFICIAL_URL", "https://www.royalchallengers.com/tickets"),
-            os.getenv("PAYTM_INSIDER_URL", "https://insider.in/search?q=rcb"),
+            os.getenv("RCB_OFFICIAL_URL", "https://shop.royalchallengers.com/ticket"),
+            os.getenv("PAYTM_INSIDER_URL", "https://www.district.in/events/ipl-ticket-booking"),
         ] if u
     ])
 

@@ -101,6 +101,91 @@ class WebMonitor:
 
     def _find_ticket_signals(self, text: str) -> list[str]:
         return [kw for kw in self.hot_keywords if kw in text]
+    
+    def _check_district_match(self, state: PageState, html: str, url: str, text: str, title: str) -> WebMonitorResult:
+        """Check District.in for specific match: CSK vs LSG on May 10."""
+        soup = BeautifulSoup(html, "html.parser")
+        
+        # Strategy: Find the match title div directly, then find the button
+        # The match title is in: <div style="white-space:pre-wrap">Chennai Super Kings vs Lucknow Super Giants</div>
+        
+        # Find all divs and look for the CSK vs LSG match title
+        all_divs = soup.find_all('div')
+        
+        csk_lsg_match_found = False
+        button_element = None
+        
+        for div in all_divs:
+            div_text = div.get_text(strip=True)
+            # Look for the exact match title
+            if 'chennai super kings' in div_text.lower() and 'lucknow super giants' in div_text.lower():
+                # Found the match title div!
+                csk_lsg_match_found = True
+                
+                # Now navigate to find the button
+                # The button is in a sibling/parent container
+                parent = div.parent
+                for _ in range(10):  # Look up to 10 levels
+                    if parent is None:
+                        break
+                    
+                    # Look for the button div with class "css-yp8hgb"
+                    button_div = parent.find('div', class_='css-yp8hgb')
+                    if button_div:
+                        button_element = button_div.get_text(strip=True)
+                        break
+                    parent = parent.parent
+                
+                break
+        
+        if not csk_lsg_match_found:
+            logger.info("CSK vs LSG match title not found on page")
+            return WebMonitorResult(url=url, changed=False, page_title=title)
+        
+        # Now check the button state
+        button_text = button_element.lower() if button_element else ""
+        
+        # Determine ticket status
+        has_coming_soon = "coming soon" in button_text
+        has_book_tickets = "book tickets" in button_text
+        
+        # Ticket is live if button says "Book tickets" (not "Coming soon")
+        ticket_live = has_book_tickets and not has_coming_soon
+        
+        logger.info("CSK vs LSG button state: '%s' (live=%s)", button_text, ticket_live)
+        
+        # For first run (warm-up), just store the state
+        if state.content_hash == "":
+            state.content_hash = "book_button" if ticket_live else "coming_soon"
+            state.last_checked = time.time()
+            state.consecutive_errors = 0
+            logger.info("Warm-up: CSK vs LSG match state = %s", 
+                       "tickets LIVE!" if ticket_live else "coming soon")
+            return WebMonitorResult(url=url, changed=False, page_title=title)
+        
+        # Compare current state with previous state
+        previous_state = state.content_hash
+        current_state = "book_button" if ticket_live else "coming_soon"
+        
+        changed = previous_state != current_state
+        
+        # Update state
+        state.content_hash = current_state
+        state.last_checked = time.time()
+        state.consecutive_errors = 0
+        
+        if changed and ticket_live:
+            logger.warning("TICKET LIVE: CSK vs LSG - Book tickets button activated!")
+            return WebMonitorResult(
+                url=url, 
+                changed=True, 
+                ticket_signals=["CSK vs LSG tickets live!"], 
+                page_title=title,
+            )
+        elif changed:
+            logger.info("CSK vs LSG match state changed: %s -> %s", previous_state, current_state)
+        
+        return WebMonitorResult(url=url, changed=changed, page_title=title)
 
     # -- public API ---------------------------------------------------------
 
@@ -113,8 +198,13 @@ class WebMonitor:
 
             text = self._extract_text(resp.text)
             title = self._extract_title(resp.text)
+            
+            # For District.in, use targeted match detection instead of full page hash
+            if "district.in" in url or "insider.in" in url:
+                return self._check_district_match(state, resp.text, url, text, title)
+            
+            # For other sites, use hash comparison
             new_hash = self._content_hash(text)
-
             changed = state.content_hash != "" and state.content_hash != new_hash
             signals = self._find_ticket_signals(text)
 

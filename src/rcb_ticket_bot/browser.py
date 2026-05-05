@@ -18,7 +18,7 @@ logger = logging.getLogger("rcb_bot.browser")
 
 DEFAULT_TICKET_URLS = [
     "https://in.bookmyshow.com/explore/ipl-rcb-tickets",
-    "https://www.royalchallengers.com/tickets",
+    "https://shop.royalchallengers.com/ticket",
     "https://insider.in/search?q=rcb+chinnaswamy",
 ]
 

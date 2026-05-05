@@ -51,7 +51,7 @@ class PhonePushAlert:
                     "view, Book on BookMyShow, "
                     "https://in.bookmyshow.com/explore/ipl-rcb-tickets, clear=true; "
                     "view, RCB Official, "
-                    "https://www.royalchallengers.com/tickets, clear=true"
+                    "https://shop.royalchallengers.com/ticket, clear=true"
                 )
             resp = httpx.post(
                 self.url, content=message.encode(),
@@ -177,7 +177,7 @@ class EmailAlert:
             text-decoration:none;font-size:18px;border-radius:5px">
      BOOK NOW ON BOOKMYSHOW</a>
   <br><br>
-  <a href="https://www.royalchallengers.com/tickets"
+  <a href="https://shop.royalchallengers.com/ticket"
      style="display:inline-block;background:#000;color:#cfab7a;padding:15px 30px;
             text-decoration:none;font-size:18px;border-radius:5px">
      RCB OFFICIAL TICKETS</a>
